@@ -311,4 +311,5 @@ class LennardJonesEnergy(BaseEnergyFunction):
         axs[1].legend()
 
         fig.canvas.draw()
-        return PIL.Image.frombytes("RGB", fig.canvas.get_width_height(), fig.canvas.tostring_rgb())
+        rgba = fig.canvas.buffer_rgba()
+        return PIL.Image.frombuffer("RGBA", fig.canvas.get_width_height(), rgba, "raw", "RGBA", 0, 1).convert("RGB")
